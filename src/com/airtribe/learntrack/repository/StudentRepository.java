@@ -12,6 +12,9 @@ public class StudentRepository {
     }
 
     public void saveStudent(Student student) {
+        if (student == null) {
+            throw new IllegalArgumentException("Student cannot be null.");
+        }
         students.add(student);
     }
 

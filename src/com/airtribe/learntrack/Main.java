@@ -29,8 +29,7 @@ public class Main {
 
         StudentService studentService = new StudentService(studentRepository);
         CourseService courseService = new CourseService(courseRepository);
-        EnrollmentService enrollmentService =
-                new EnrollmentService(enrollmentRepository, studentService, courseService);
+        EnrollmentService enrollmentService = new EnrollmentService(enrollmentRepository, studentService, courseService);
 
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
@@ -94,10 +93,8 @@ public class Main {
                         System.out.println("Enter batch:");
                         String batch = scanner.nextLine();
 
-                        Student newStudent =
-                                studentService.addStudent(firstName, lastName, email, batch);
-                        System.out.println("Student added successfully. ID: " + newStudent.getId()
-                                + " | Name: " + newStudent.getDisplayName());
+                        Student newStudent = studentService.addStudent(firstName, lastName, email, batch);
+                        System.out.println("Student added successfully. ID: " + newStudent.getId() + " | Name: " + newStudent.getDisplayName());
                         break;
                     }
 
@@ -107,10 +104,7 @@ public class Main {
                             System.out.println("No students have been added yet.");
                         } else {
                             for (Student student : students) {
-                                System.out.println("ID: " + student.getId()
-                                        + " | Name: " + student.getDisplayName()
-                                        + " | Email: " + student.getEmail()
-                                        + " | Active: " + student.isActive());
+                                System.out.println("ID: " + student.getId() + " | Name: " + student.getFirstName() + " " + student.getLastName() + " | Batch: " + student.getBatch() + " | Email: " + student.getEmail() + " | Active: " + student.isActive());
                             }
                         }
                         break;
@@ -178,13 +172,10 @@ public class Main {
                         String description = scanner.nextLine();
                         System.out.println("Enter course duration in weeks:");
                         String durationText = scanner.nextLine();
-                        int durationInWeeks =
-                                InputValidator.parseInt(durationText, "Course duration");
+                        int durationInWeeks = InputValidator.parseInt(durationText, "Course duration");
 
-                        Course course =
-                                courseService.addCourse(courseName, description, durationInWeeks);
-                        System.out.println("Course added successfully. ID: " + course.getId()
-                                + " | Name: " + course.getCourseName());
+                        Course course = courseService.addCourse(courseName, description, durationInWeeks);
+                        System.out.println("Course added successfully. ID: " + course.getId() + " | Name: " + course.getCourseName());
                         break;
                     }
 
@@ -194,11 +185,7 @@ public class Main {
                             System.out.println("No courses have been added yet.");
                         } else {
                             for (Course course : courses) {
-                                System.out.println("ID: " + course.getId()
-                                        + " | Name: " + course.getCourseName()
-                                        + " | Description: " + course.getDescription()
-                                        + " | Duration (weeks): " + course.getDurationInWeeks()
-                                        + " | Active: " + course.isActive());
+                                System.out.println("ID: " + course.getId() + " | Name: " + course.getCourseName() + " | Description: " + course.getDescription() + " | Duration (weeks): " + course.getDurationInWeeks() + " | Active: " + course.isActive());
                             }
                         }
                         break;
@@ -250,8 +237,7 @@ public class Main {
 
         while (enrollmentMenuRunning) {
             System.out.println(MenuOptions.ENROLL_STUDENT + ". Enroll Student in Course");
-            System.out.println(MenuOptions.LIST_STUDENT_ENROLLMENTS
-                    + ". List Enrollments for Student");
+            System.out.println(MenuOptions.LIST_STUDENT_ENROLLMENTS + ". List Enrollments for Student");
             System.out.println(MenuOptions.COMPLETE_ENROLLMENT + ". Complete Enrollment");
             System.out.println(MenuOptions.CANCEL_ENROLLMENT + ". Cancel Enrollment");
             System.out.println(MenuOptions.BACK_TO_MAIN + ". Back to Main Menu");
@@ -270,8 +256,7 @@ public class Main {
                         int courseId = InputValidator.parseInt(courseIdText, "Course ID");
 
                         try {
-                            Enrollment enrollment =
-                                    enrollmentService.enrollStudent(studentId, courseId);
+                            Enrollment enrollment = enrollmentService.enrollStudent(studentId, courseId);
                             printEnrollment(enrollment);
                         } catch (EntityNotFoundException exception) {
                             System.out.println(exception.getMessage());
@@ -285,8 +270,7 @@ public class Main {
                         int studentId = InputValidator.parseInt(studentIdText, "Student ID");
 
                         try {
-                            ArrayList<Enrollment> enrollments =
-                                    enrollmentService.listEnrollmentsForStudent(studentId);
+                            ArrayList<Enrollment> enrollments = enrollmentService.listEnrollmentsForStudent(studentId);
                             if (enrollments.isEmpty()) {
                                 System.out.println("This student has no enrollments.");
                             } else {
@@ -306,10 +290,8 @@ public class Main {
                         int enrollmentId = InputValidator.parseInt(idText, "Enrollment ID");
 
                         try {
-                            enrollmentService.changeEnrollmentStatus(
-                                    enrollmentId, EnrollmentStatus.COMPLETED);
-                            System.out.println("Enrollment with ID " + enrollmentId
-                                    + " was completed.");
+                            enrollmentService.changeEnrollmentStatus(enrollmentId, EnrollmentStatus.COMPLETED);
+                            System.out.println("Enrollment with ID " + enrollmentId + " was completed.");
                         } catch (EntityNotFoundException exception) {
                             System.out.println(exception.getMessage());
                         }
@@ -322,10 +304,8 @@ public class Main {
                         int enrollmentId = InputValidator.parseInt(idText, "Enrollment ID");
 
                         try {
-                            enrollmentService.changeEnrollmentStatus(
-                                    enrollmentId, EnrollmentStatus.CANCELLED);
-                            System.out.println("Enrollment with ID " + enrollmentId
-                                    + " was cancelled.");
+                            enrollmentService.changeEnrollmentStatus(enrollmentId, EnrollmentStatus.CANCELLED);
+                            System.out.println("Enrollment with ID " + enrollmentId + " was cancelled.");
                         } catch (EntityNotFoundException exception) {
                             System.out.println(exception.getMessage());
                         }
@@ -346,17 +326,10 @@ public class Main {
     }
 
     private static void printStudent(Student student) {
-        System.out.println("ID: " + student.getId()
-                + " | Name: " + student.getDisplayName()
-                + " | Email: " + student.getEmail()
-                + " | Active: " + student.isActive());
+        System.out.println("ID: " + student.getId() + " | Name: " + student.getFirstName() + " " + student.getLastName() + " | Batch: " + student.getBatch() + " | Email: " + student.getEmail() + " | Active: " + student.isActive());
     }
 
     private static void printEnrollment(Enrollment enrollment) {
-        System.out.println("Enrollment ID: " + enrollment.getId()
-                + " | Student ID: " + enrollment.getStudentId()
-                + " | Course ID: " + enrollment.getCourseId()
-                + " | Date: " + enrollment.getEnrollmentDate()
-                + " | Status: " + enrollment.getStatus());
+        System.out.println("Enrollment ID: " + enrollment.getId() + " | Student ID: " + enrollment.getStudentId() + " | Course ID: " + enrollment.getCourseId() + " | Date: " + enrollment.getEnrollmentDate() + " | Status: " + enrollment.getStatus());
     }
 }

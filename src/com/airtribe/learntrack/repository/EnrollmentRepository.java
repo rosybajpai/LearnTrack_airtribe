@@ -7,15 +7,18 @@ import java.util.ArrayList;
 public class EnrollmentRepository {
     private final ArrayList<Enrollment> enrollments;
 
-    public EnrollmentRepository(){
+    public EnrollmentRepository() {
         this.enrollments = new ArrayList<>();
     }
 
-    public void saveEnrollment(Enrollment enrollment){
+    public void saveEnrollment(Enrollment enrollment) {
+        if (enrollment == null) {
+            throw new IllegalArgumentException("Enrollment cannot be null.");
+        }
         enrollments.add(enrollment);
     }
 
-    public Enrollment findEnrollmentById (int id) {
+    public Enrollment findEnrollmentById(int id) {
         for (Enrollment enrollment : enrollments) {
             if (enrollment.getId() == id) {
                 return enrollment;
@@ -25,10 +28,10 @@ public class EnrollmentRepository {
         return null;
     }
 
-    public ArrayList<Enrollment> findEnrollmentsByStudentId (int studentId) {
+    public ArrayList<Enrollment> findEnrollmentsByStudentId(int studentId) {
         ArrayList<Enrollment> resultList = new ArrayList<>();
-        for (Enrollment enrollment : enrollments){
-            if (enrollment.getStudentId() == studentId){
+        for (Enrollment enrollment : enrollments) {
+            if (enrollment.getStudentId() == studentId) {
                 resultList.add(enrollment);
             }
         }
@@ -36,7 +39,7 @@ public class EnrollmentRepository {
         return resultList;
     }
 
-    public ArrayList<Enrollment> findAllEnrollments(){
+    public ArrayList<Enrollment> findAllEnrollments() {
         return new ArrayList<>(enrollments);
     }
 }
